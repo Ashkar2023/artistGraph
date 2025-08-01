@@ -61,6 +61,7 @@ export const Home = () => {
             return;
         }
 
+        resultContainer.current?.scrollTo({ top: 0, behavior: "smooth" })
         // Reset page to 1 for new searches
         setPage(1);
         setHasMore(true);
