@@ -66,6 +66,7 @@ services:
       MONGO_URI: mongodb://root:password@mongo:27017
       MONGO_DB: artist_graph
       MONGO_COLLECTION: artists
+      FRONTEND_URL: "*"
     volumes:
         - ./backend:/var/www/html
     depends_on:

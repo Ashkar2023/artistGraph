@@ -5,7 +5,7 @@
 ## 🔍 Features
 
 - Full-text search with typo tolerance and prefix support (via Elasticsearch)
-- Infinite scroll-based pagination
+- Infinite scroll-based pagination (⚠️pending bug fix)
 - Debounced search input
 - Displays artist name, image, genre, and country
 

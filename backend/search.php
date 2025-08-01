@@ -4,7 +4,7 @@ require 'vendor/autoload.php';
 
 use Elastic\Elasticsearch\ClientBuilder;
 
-header('Access-Control-Allow-Origin: *');
+header("Access-Control-Allow-Origin: {$_ENV['FRONTEND_URL']}");
 header('Content-Type: application/json');
 
 $search = trim($_GET['query']) ?? '';
