@@ -1,0 +1,60 @@
+@layer components, base, components;
+@import 'tailwindcss';
+
+
+@theme {
+    --color-primary: #B8860B;     /* Dark Gold */
+    --color-foreground: #1C1C1C;  /* Rich Black */
+    --color-accent: #D4AF37;      /* Metallic Gold */
+    --color-background: #F5F5F5;  /* Off White */
+    --color-surface: #E8DFD8;     /* Light Surface */
+
+    --font-sans: "Anek Latin", sans-serif;
+    /* font-feature-settings: 'liga' 1, 'calt' 1; fix for Chrome */
+}
+
+/* @supports (font-variation-settings: normal) {
+    @theme { 
+        --font-sans: InterVariable, sans-serif;
+    }
+} */
+
+
+
+@layer components {
+    .app-container {
+        @apply max-w-7xl px-4 sm:px-6 lg:px-8;
+    }
+
+    .navbar-transition{
+        @apply bg-white text-foreground;
+    }
+}
+
+
+/* Firefox */
+* {
+  scrollbar-width: thin;                    /* slim scrollbar */
+  scrollbar-color: #9d4edd transparent;     /* visible thumb, invisible track */
+  scrollbar-arrow-color: transparent;
+}
+
+/* WebKit (Chrome, Safari, Edge) */
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;                  /* no track background */
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: #9d4edd;                /* purple thumb */
+  border-radius: 10px;
+  border: none;
+}
+
+*::-webkit-scrollbar-button {
+  display: none;                            /* removes arrows */
+}
