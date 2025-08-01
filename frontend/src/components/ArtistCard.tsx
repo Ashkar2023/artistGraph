@@ -1,15 +1,18 @@
-import { Button } from "@heroui/button";
-import { Card, CardFooter } from "@heroui/card";
-import { Image } from "@heroui/image";
+import { forwardRef } from 'react';
+import { Card } from "@heroui/card";
 import { Artist } from "../pages/home";
 
 interface ArtistCardProps {
     details: Artist
 }
 
-export function ArtistCard({ details }: ArtistCardProps) {
+export const ArtistCard = forwardRef<HTMLDivElement, ArtistCardProps>(({ details }, ref) => {
     return (
-        <Card className="flex flex-row items-start gap-4 min-h-36 p-2 rounded-lg w-full h-max max-w-md border-none bg-purple-400/50" radius="lg">
+        <Card
+            ref={ref}
+            className="flex flex-row items-start gap-4 min-h-36 p-2 rounded-lg w-full h-max max-w-md border-none bg-purple-400/50"
+            radius="lg"
+        >
             <img
                 alt={`${details.artist_name}'s image`}
                 className="object-cover rounded-lg size-32 aspect-square"
@@ -29,4 +32,4 @@ export function ArtistCard({ details }: ArtistCardProps) {
             </div>
         </Card>
     )
-}
+})

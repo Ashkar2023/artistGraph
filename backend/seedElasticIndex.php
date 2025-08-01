@@ -21,7 +21,6 @@ try {
     echo "Index might not exist, skipping delete\n";
 }
 
-// === Create new index with autocomplete on artist_name ===
 $es->indices()->create([
     'index' => 'artists',
     'body' => [
@@ -74,8 +73,8 @@ $es->indices()->create([
 
 echo "Created new index with autocomplete analyzer\n";
 
-$mongo = new MongoClient('mongodb+srv://artist_db:8eiadQooyJsavPi5@skrymhead-ecommerce.x86u8f9.mongodb.net/?retryWrites=true&w=majority&appName=artist_graph');
-$collection = $mongo->selectDatabase('artist_graph')->selectCollection('artists');
+$mongo = new MongoClient($_ENV['MONGO_URI']);
+$collection = $mongo->selectDatabase($_ENV['MONGO_DB'])->selectCollection($_ENV['MONGO_COLLECTION']);
 
 $cursor = $collection->find([], ['batchSize' => 500]);
 $bulkData = [];
