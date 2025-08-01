@@ -7,7 +7,7 @@ use Elastic\Elasticsearch\ClientBuilder;
 header('Access-Control-Allow-Origin: *');
 header('Content-Type: application/json');
 
-$search = $_GET['query'] ?? '';
+$search = trim($_GET['query']) ?? '';
 $page = intval($_GET['page'] ?? 1);
 $perPage = 10;
 
@@ -48,6 +48,6 @@ try {
     $results = array_map(fn($hit) => $hit['_source'], $hits);
     echo json_encode($results);
 } catch (\Exception $e) {
-    http_response_code(500);
+    http_response_code(400);
     echo json_encode(['error' => 'Search failed', 'details' => $e->getMessage()]);
 }
